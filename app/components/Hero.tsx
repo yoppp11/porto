@@ -1,14 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import Image from "next/image";
+import ProfileImage from "../profile.jpg"
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
       delayChildren: 0.3,
     },
   },
@@ -28,104 +30,246 @@ const itemVariants = {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6">
-      <motion.div
-        className="max-w-4xl mx-auto text-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Greeting Badge */}
-        <motion.div variants={itemVariants} className="mb-6">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-zinc-400 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Available for opportunities
-          </span>
-        </motion.div>
-
-        {/* Main Heading */}
-        <motion.h1
-          variants={itemVariants}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6"
-        >
-          <span className="text-white">Hi, I&apos;m </span>
-          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
-            Yofi Nurkolifah
-          </span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          variants={itemVariants}
-          className="text-xl md:text-2xl text-zinc-400 mb-4 font-light"
-        >
-          Fullstack Web Developer
-        </motion.p>
-
-        {/* Description */}
-        <motion.p
-          variants={itemVariants}
-          className="text-base md:text-lg text-zinc-500 max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          I craft modern, scalable web applications with beautiful interfaces and robust backends.
-          Specializing in React, Next.js, Express, and cutting-edge technologies.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <motion.a
-            href="#projects"
-            className="group relative px-8 py-4 bg-white text-black font-medium rounded-full overflow-hidden transition-all duration-300 hover:scale-105"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+    <section className="relative min-h-screen flex items-center justify-center px-6 pt-20">
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+          {/* Text Content */}
+          <motion.div
+            className="flex-1 text-center lg:text-left"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
           >
-            <span className="relative z-10">View My Work</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="absolute inset-0 z-10 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">
-              View My Work
-            </span>
-          </motion.a>
-          <motion.a
-            href="#contact"
-            className="px-8 py-4 border border-white/20 text-white font-medium rounded-full hover:bg-white/5 transition-all duration-300"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Get In Touch
-          </motion.a>
-        </motion.div>
+            {/* Greeting Badge */}
+            <motion.div variants={itemVariants} className="mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-sm text-violet-300 backdrop-blur-sm">
+                <Sparkles className="w-4 h-4" />
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Available for opportunities
+              </span>
+            </motion.div>
 
-        {/* Social Links */}
-        <motion.div
-          variants={itemVariants}
-          className="flex items-center justify-center gap-6"
-        >
-          {[
-            { icon: Github, href: "https://github.com", label: "GitHub" },
-            { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-            { icon: Mail, href: "mailto:yofi@example.com", label: "Email" },
-          ].map((social) => (
-            <motion.a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              aria-label={social.label}
+            {/* Greeting */}
+            <motion.p
+              variants={itemVariants}
+              className="text-lg text-zinc-400 mb-2"
             >
-              <social.icon size={20} />
-            </motion.a>
-          ))}
-        </motion.div>
-      </motion.div>
+              Hello, I&apos;m
+            </motion.p>
+
+            {/* Main Heading */}
+            <motion.h1
+              variants={itemVariants}
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4"
+            >
+              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent animate-gradient">
+                Yofi Nurkolifah
+              </span>
+            </motion.h1>
+
+            {/* Role with decorative lines */}
+            <motion.div
+              variants={itemVariants}
+              className="flex items-center justify-center lg:justify-start gap-3 mb-6"
+            >
+              <div className="h-px w-8 bg-gradient-to-r from-transparent to-violet-500" />
+              <p className="text-xl md:text-2xl text-zinc-300 font-light">
+                Fullstack Web Developer
+              </p>
+              <div className="h-px w-8 bg-gradient-to-l from-transparent to-violet-500" />
+            </motion.div>
+
+            {/* Description */}
+            <motion.p
+              variants={itemVariants}
+              className="text-base md:text-lg text-zinc-400 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed"
+            >
+              I craft modern, scalable web applications with beautiful interfaces and robust backends.
+              Specializing in React, Next.js, Express, NestJs, and cutting-edge technologies.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10"
+            >
+              <motion.a
+                href="#projects"
+                className="group relative px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-medium rounded-full overflow-hidden transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <span className="relative z-10">View My Work</span>
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-fuchsia-600 to-pink-600"
+                  initial={{ x: "100%" }}
+                  whileHover={{ x: 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.a>
+              <motion.a
+                href="#contact"
+                className="px-8 py-4 border border-white/20 text-white font-medium rounded-full hover:bg-white/5 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Get In Touch
+              </motion.a>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              variants={itemVariants}
+              className="flex items-center justify-center lg:justify-start gap-4"
+            >
+              {[
+                { icon: Github, href: "https://github.com/yoppp11?tab=overview&from=2025-11-01&to=2025-11-30", label: "GitHub" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/yofi-nurkolifah-807977270/", label: "LinkedIn" },
+                { icon: Mail, href: "mailto:yopinur040903@gmail.com", label: "Email" },
+              ].map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 hover:border-violet-500/30 transition-all duration-300"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.9 }}
+                  aria-label={social.label}
+                >
+                  <social.icon size={20} />
+                </motion.a>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Photo Section */}
+          <motion.div
+            className="flex-shrink-0"
+            initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
+          >
+            <div className="relative">
+              {/* Animated rings */}
+              <motion.div
+                className="absolute -inset-4 rounded-full border border-violet-500/20"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.div
+                className="absolute -inset-8 rounded-full border border-dashed border-fuchsia-500/15"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.div
+                className="absolute -inset-12 rounded-full border border-dotted border-cyan-500/10"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              />
+
+              {/* Glowing dots */}
+              {[0, 60, 120, 180, 240, 300].map((deg, i) => (
+                <motion.div
+                  key={deg}
+                  className="absolute w-2 h-2 rounded-full"
+                  style={{
+                    background: i % 2 === 0 ? "#8b5cf6" : "#ec4899",
+                    top: "50%",
+                    left: "50%",
+                    transformOrigin: "center",
+                  }}
+                  animate={{
+                    x: Math.cos((deg * Math.PI) / 180) * 160 - 4,
+                    y: Math.sin((deg * Math.PI) / 180) * 160 - 4,
+                    scale: [1, 1.5, 1],
+                    opacity: [0.5, 1, 0.5],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    delay: i * 0.3,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+
+              {/* Main photo container */}
+              <motion.div
+                className="relative w-64 h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Gradient border */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 p-1 animate-pulse-glow">
+                  <div className="w-full h-full rounded-full bg-zinc-900 overflow-hidden relative">
+                    {/* Photo - Replace /profile.jpg with your actual photo */}
+                    <Image
+                      src={ProfileImage}
+                      alt="Yofi Nurkolifah"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                    {/* Fallback gradient background with initials */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-violet-600/30 to-fuchsia-600/30 flex items-center justify-center">
+                      <span className="text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+                        YN
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Shine effect */}
+                <motion.div
+                  className="absolute inset-0 rounded-full overflow-hidden pointer-events-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent"
+                    animate={{
+                      x: ["-100%", "100%"],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      repeatDelay: 5,
+                      ease: "easeInOut",
+                    }}
+                  />
+                </motion.div>
+              </motion.div>
+
+              {/* Floating tech badges */}
+              <motion.div
+                className="absolute -right-4 top-8 px-3 py-2 rounded-lg bg-violet-500/20 border border-violet-500/30 backdrop-blur-sm"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="text-sm text-violet-300 font-medium">React</span>
+              </motion.div>
+              <motion.div
+                className="absolute -left-4 bottom-20 px-3 py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/30 backdrop-blur-sm"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              >
+                <span className="text-sm text-cyan-300 font-medium">Next.js</span>
+              </motion.div>
+              <motion.div
+                className="absolute right-0 bottom-4 px-3 py-2 rounded-lg bg-fuchsia-500/20 border border-fuchsia-500/30 backdrop-blur-sm"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              >
+                <span className="text-sm text-fuchsia-300 font-medium">TypeScript</span>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
 
       {/* Scroll Indicator */}
       <motion.div

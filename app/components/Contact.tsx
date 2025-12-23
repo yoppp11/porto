@@ -81,7 +81,7 @@ export default function Contact() {
                 {/* Social Links */}
                 <div className="flex gap-4 mt-8">
                   <motion.a
-                    href="https://github.com"
+                    href="https://github.com/yoppp11?tab=overview&from=2025-11-01&to=2025-11-30"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-400 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
@@ -91,7 +91,7 @@ export default function Contact() {
                     <Github size={24} />
                   </motion.a>
                   <motion.a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/yofi-nurkolifah-807977270/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-400 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"

@@ -29,9 +29,9 @@ export default function Footer() {
           {/* Social Links */}
           <div className="flex items-center gap-4">
             {[
-              { icon: Github, href: "https://github.com", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { icon: Mail, href: "mailto:yofi@example.com", label: "Email" },
+              { icon: Github, href: "https://github.com/yoppp11?tab=overview&from=2025-11-01&to=2025-11-30", label: "GitHub" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/yofi-nurkolifah-807977270/", label: "LinkedIn" },
+              { icon: Mail, href: "mailto:yopinur040903@gmail.com", label: "Email" },
             ].map((social) => (
               <motion.a
                 key={social.label}

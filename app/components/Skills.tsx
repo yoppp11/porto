@@ -20,11 +20,15 @@ const skills = [
   { name: "Prisma", category: "ORM", color: "from-indigo-400 to-violet-500" },
   { name: "Sequelize", category: "ORM", color: "from-blue-400 to-cyan-500" },
   { name: "Firebase", category: "BaaS", color: "from-yellow-400 to-orange-500" },
+  { name: "BullMQ", category: "Backend", color: "from-green-400 to-emerald-500" },
   { name: "Supabase", category: "BaaS", color: "from-emerald-400 to-green-500" },
   { name: "Docker", category: "DevOps", color: "from-blue-400 to-blue-600" },
   { name: "Jest", category: "Testing", color: "from-red-400 to-orange-500" },
   { name: "Playwright", category: "Testing", color: "from-green-400 to-emerald-500" },
   { name: "Supertest", category: "Testing", color: "from-violet-400 to-purple-500" },
+  { name: "K6", category: "QA", color: "from-blue-400 to-blue-600" },
+  { name: "Railway", category: "DevOps", color: "from-blue-400 to-blue-600" },
+  { name: "JMeter", category: "QA", color: "from-blue-400 to-blue-600" },
 ];
 
 export default function Skills() {

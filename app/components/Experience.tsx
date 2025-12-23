@@ -10,8 +10,8 @@ const experiences = [
     role: "Fullstack Developer",
     company: "Full-time Position",
     type: "Full-time",
-    period: "Current",
-    location: "Remote",
+    period: "1 Year",
+    location: "Onsite",
     description:
       "Building and maintaining scalable web applications with modern technologies. Working on complex features, implementing best practices, and ensuring code quality through comprehensive testing.",
     technologies: [
