@@ -2,78 +2,48 @@
 
 import { motion, useInView } from "framer-motion";
 import { ExternalLink, Folder, Github } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
+import RasoMinang from "../raso-minang.png";
+import CollabSpace from "../collab-space.png"
+import FoodDelivery from "../food-delivery.png"
 
 const projects = [
   {
     id: 1,
-    title: "E-Commerce Platform",
+    title: "Food Delivery",
     description:
-      "A full-featured e-commerce platform with product management, shopping cart, user authentication, and Midtrans payment integration. Built with a focus on performance and user experience.",
-    technologies: ["React", "Express", "TypeScript", "Firebase", "Midtrans"],
-    image: "/projects/ecommerce.png",
-    github: "#",
-    live: "#",
+      "an online food ordering SaaS, there are four roles, namely customer, merchant, driver, and admin. data is updated in real-time with socket.io integration and the payment gateway uses Pakasir.",
+    technologies: ["React", "Nestjs", "TypeScript", "PostgreSQL", "Redis", "Socket.io", "Payment Gateway", "Prisma", "Shadcn", "I18Next", "React Query", "Docker"],
+    image: FoodDelivery,
+    github: "https://github.com/yoppp11/food-delivery-platform",
+    live: "https://food-delivery-platform-virid.vercel.app/",
     featured: true,
     color: "from-violet-500 to-fuchsia-500",
   },
   {
     id: 2,
-    title: "Real-time Collaboration Tool",
+    title: "Task Management",
     description:
       "A real-time collaboration application featuring live document editing, chat functionality, and presence indicators. Implements WebSocket connections for instant updates.",
-    technologies: ["Next.js", "Socket.io", "PostgreSQL", "Prisma", "TypeScript"],
-    image: "/projects/collab.png",
-    github: "#",
-    live: "#",
+    technologies: ["Next.js", "Django", "PostgreSQL", "Docker", "Redis", "Daphne"],
+    image: CollabSpace,
+    github: "https://github.com/yoppp11/collab-space-server",
+    live: "https://collab-space-client.vercel.app/",
     featured: true,
     color: "from-cyan-500 to-blue-500",
   },
   {
     id: 3,
-    title: "Task Management System",
+    title: "Raso Minang UMKM Food Order",
     description:
-      "Enterprise-grade task management system with role-based access control, workflow automation, and comprehensive reporting dashboard.",
-    technologies: ["React", "NestJS", "PostgreSQL", "GraphQL", "Docker"],
-    image: "/projects/tasks.png",
-    github: "#",
-    live: "#",
+      "an UMKM website for ordering food with payment gateway integration.",
+    technologies: ["React", "Express", "PostgreSQL", "Sequelize", "Docker", "Socket.io", "Midtrans"],
+    image: RasoMinang,
+    github: "https://github.com/yoppp11/raso-minang",
+    live: "https://raso-minang.vercel.app/",
     featured: true,
     color: "from-emerald-500 to-teal-500",
-  },
-  {
-    id: 4,
-    title: "API Gateway Service",
-    description:
-      "Microservices API gateway handling authentication, rate limiting, and request routing for distributed systems architecture.",
-    technologies: ["Express", "Redis", "Docker", "Jest", "K6"],
-    image: "/projects/api.png",
-    github: "#",
-    featured: false,
-    color: "from-orange-500 to-red-500",
-  },
-  {
-    id: 5,
-    title: "Mobile Banking App",
-    description:
-      "Cross-platform mobile banking application with secure transactions, biometric authentication, and financial analytics.",
-    technologies: ["React Native", "TypeScript", "Supabase", "Zod"],
-    image: "/projects/banking.png",
-    github: "#",
-    live: "#",
-    featured: false,
-    color: "from-blue-500 to-indigo-500",
-  },
-  {
-    id: 6,
-    title: "Content Management System",
-    description:
-      "Headless CMS with drag-and-drop interface, version control, and multi-language support for content creators.",
-    technologies: ["Next.js", "tRPC", "PostgreSQL", "Prisma", "Playwright"],
-    image: "/projects/cms.png",
-    github: "#",
-    featured: false,
-    color: "from-pink-500 to-rose-500",
   },
 ];
 
@@ -123,11 +93,12 @@ export default function Projects() {
               >
                 <div className={`absolute inset-0 bg-gradient-to-r ${project.color} rounded-2xl opacity-20 blur-2xl group-hover:opacity-30 transition-opacity duration-300`} />
                 <div className="relative aspect-video rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className={`w-24 h-24 rounded-2xl bg-gradient-to-r ${project.color} flex items-center justify-center`}>
-                      <Folder className="w-12 h-12 text-white" />
-                    </div>
-                  </div>
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
               </motion.div>
@@ -183,7 +154,7 @@ export default function Projects() {
         </div>
 
         {/* Other Projects */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -248,7 +219,7 @@ export default function Projects() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );

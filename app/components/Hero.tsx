@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import Image from "next/image";
-import ProfileImage from "../profile.jpg"
+import ProfileImage from "../photo_6060116911434960249_y.jpg"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -154,59 +154,50 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.4, 0.25, 1] }}
           >
             <div className="relative">
-              {/* Animated rings */}
+              {/* Decorative elements */}
               <motion.div
-                className="absolute -inset-4 rounded-full border border-violet-500/20"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-4 rounded-2xl border border-violet-500/20"
+                animate={{ opacity: [0.3, 0.6, 0.3] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div
-                className="absolute -inset-8 rounded-full border border-dashed border-fuchsia-500/15"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div
-                className="absolute -inset-12 rounded-full border border-dotted border-cyan-500/10"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-8 rounded-3xl border border-dashed border-fuchsia-500/15"
+                animate={{ opacity: [0.2, 0.5, 0.2] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
               />
 
-              {/* Glowing dots */}
-              {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-                <motion.div
-                  key={deg}
-                  className="absolute w-2 h-2 rounded-full"
-                  style={{
-                    background: i % 2 === 0 ? "#8b5cf6" : "#ec4899",
-                    top: "50%",
-                    left: "50%",
-                    transformOrigin: "center",
-                  }}
-                  animate={{
-                    x: Math.cos((deg * Math.PI) / 180) * 160 - 4,
-                    y: Math.sin((deg * Math.PI) / 180) * 160 - 4,
-                    scale: [1, 1.5, 1],
-                    opacity: [0.5, 1, 0.5],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    delay: i * 0.3,
-                    ease: "easeInOut",
-                  }}
-                />
-              ))}
+              {/* Corner accents */}
+              <motion.div
+                className="absolute -top-2 -left-2 w-8 h-8 border-l-2 border-t-2 border-violet-500/50 rounded-tl-lg"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.div
+                className="absolute -top-2 -right-2 w-8 h-8 border-r-2 border-t-2 border-fuchsia-500/50 rounded-tr-lg"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              />
+              <motion.div
+                className="absolute -bottom-2 -left-2 w-8 h-8 border-l-2 border-b-2 border-cyan-500/50 rounded-bl-lg"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              />
+              <motion.div
+                className="absolute -bottom-2 -right-2 w-8 h-8 border-r-2 border-b-2 border-pink-500/50 rounded-br-lg"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+              />
 
               {/* Main photo container */}
               <motion.div
-                className="relative w-64 h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full"
+                className="relative w-64 h-80 md:w-72 md:h-96 lg:w-80 lg:h-[26rem] rounded-2xl"
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
                 {/* Gradient border */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 p-1 animate-pulse-glow">
-                  <div className="w-full h-full rounded-full bg-zinc-900 overflow-hidden relative">
-                    {/* Photo - Replace /profile.jpg with your actual photo */}
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 p-1 animate-pulse-glow">
+                  <div className="w-full h-full rounded-xl bg-zinc-900 overflow-hidden relative">
+                    {/* Photo */}
                     <Image
                       src={ProfileImage}
                       alt="Yofi Nurkolifah"
@@ -215,17 +206,17 @@ export default function Hero() {
                       priority
                     />
                     {/* Fallback gradient background with initials */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-violet-600/30 to-fuchsia-600/30 flex items-center justify-center">
+                    {/* <div className="absolute inset-0 bg-gradient-to-br from-violet-600/30 to-fuchsia-600/30 flex items-center justify-center">
                       <span className="text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
                         YN
                       </span>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
 
                 {/* Shine effect */}
                 <motion.div
-                  className="absolute inset-0 rounded-full overflow-hidden pointer-events-none"
+                  className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                 >
@@ -246,25 +237,46 @@ export default function Hero() {
 
               {/* Floating tech badges */}
               <motion.div
-                className="absolute -right-4 top-8 px-3 py-2 rounded-lg bg-violet-500/20 border border-violet-500/30 backdrop-blur-sm"
+                className="absolute -right-6 top-8 px-3 py-2 rounded-lg bg-violet-500/20 border border-violet-500/30 backdrop-blur-sm"
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
                 <span className="text-sm text-violet-300 font-medium">React</span>
               </motion.div>
               <motion.div
-                className="absolute -left-4 bottom-20 px-3 py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/30 backdrop-blur-sm"
+                className="absolute -right-8 top-1/3 px-3 py-2 rounded-lg bg-cyan-500/20 border border-cyan-500/30 backdrop-blur-sm"
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
               >
                 <span className="text-sm text-cyan-300 font-medium">Next.js</span>
               </motion.div>
               <motion.div
-                className="absolute right-0 bottom-4 px-3 py-2 rounded-lg bg-fuchsia-500/20 border border-fuchsia-500/30 backdrop-blur-sm"
+                className="absolute -left-12 top-16 px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 backdrop-blur-sm"
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+              >
+                <span className="text-sm text-emerald-300 font-medium">ExpressJs</span>
+              </motion.div>
+              <motion.div
+                className="absolute -left-10 top-1/2 px-3 py-2 rounded-lg bg-rose-500/20 border border-rose-500/30 backdrop-blur-sm"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
+              >
+                <span className="text-sm text-rose-300 font-medium">NestJs</span>
+              </motion.div>
+              <motion.div
+                className="absolute -right-4 bottom-1/4 px-3 py-2 rounded-lg bg-fuchsia-500/20 border border-fuchsia-500/30 backdrop-blur-sm"
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
                 <span className="text-sm text-fuchsia-300 font-medium">TypeScript</span>
+              </motion.div>
+              <motion.div
+                className="absolute -left-8 bottom-16 px-3 py-2 rounded-lg bg-amber-500/20 border border-amber-500/30 backdrop-blur-sm"
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
+              >
+                <span className="text-sm text-amber-300 font-medium">Python</span>
               </motion.div>
             </div>
           </motion.div>
