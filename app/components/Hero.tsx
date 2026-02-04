@@ -205,12 +205,6 @@ export default function Hero() {
                       className="object-cover"
                       priority
                     />
-                    {/* Fallback gradient background with initials */}
-                    {/* <div className="absolute inset-0 bg-gradient-to-br from-violet-600/30 to-fuchsia-600/30 flex items-center justify-center">
-                      <span className="text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
-                        YN
-                      </span>
-                    </div> */}
                   </div>
                 </div>
 
