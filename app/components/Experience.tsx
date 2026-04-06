@@ -10,8 +10,34 @@ const experiences = [
     role: "Fullstack Developer",
     company: "Full-time Position",
     type: "Full-time",
+    period: "3 Month",
+    location: "Argentina",
+    workLocation: "Remote",
+    description:
+      "Building and maintaining scalable web applications using modern technologies such as Next.js and NestJS. Working on complex features, applying best practices in software development, and ensuring code quality through testing, debugging, and continuous refactoring. Collaborating with remote teams to deliver reliable and high-quality software solutions.",
+    technologies: [
+      "Nest.js",
+      "TypeScript",
+      "NestJs",
+      "Next.js",
+      "SQL Server",
+      "TypeORM",
+      "Jest",
+      "Supertest",
+      "BullMQ",
+      "K6",
+      "Docker",
+    ],
+    color: "from-violet-500 to-cyan-500",
+  },
+  {
+    id: 2,
+    role: "Fullstack Developer",
+    company: "Full-time Position",
+    type: "Full-time",
     period: "1 Year",
-    location: "Onsite",
+    location: "Indonesia",
+    workLocation: "Onsite",
     description:
       "Building and maintaining scalable web applications with modern technologies. Working on complex features, implementing best practices, and ensuring code quality through comprehensive testing.",
     technologies: [
@@ -30,15 +56,16 @@ const experiences = [
       "Docker",
       "Railway",
     ],
-    color: "from-violet-500 to-fuchsia-500",
+    color: "from-emerald-500 to-teal-500",
   },
   {
-    id: 2,
+    id: 3,
     role: "Freelance Web Developer",
     company: "Self-employed",
     type: "Freelance",
     period: "1 Year",
-    location: "Remote",
+    location: "Indonesia",
+    workLocation: "Remote",
     description:
       "Developed custom web solutions for various clients. Built full-stack applications from scratch, integrating payment systems and real-time features. Managed entire project lifecycles from requirements gathering to deployment.",
     technologies: [
@@ -48,7 +75,7 @@ const experiences = [
       "Firebase",
       "Midtrans",
     ],
-    color: "from-cyan-500 to-blue-500",
+    color: "from-amber-500 to-orange-500",
   },
 ];
 
@@ -121,7 +148,7 @@ export default function Experience() {
                       </span>
                       <span className="flex items-center gap-1.5">
                         <MapPin size={14} />
-                        {exp.location}
+                        {exp.location ? `${exp.location} • ${exp.workLocation}` : exp.workLocation}
                       </span>
                     </div>
 
