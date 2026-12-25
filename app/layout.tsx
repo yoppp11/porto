@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
   subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const archivo = Archivo({
   subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Yofi Nurkolifah | Fullstack Developer",
-  description: "Fullstack Web Developer specializing in React, Next.js, Express, NestJS, and modern web technologies. Building scalable and beautiful web applications.",
-  keywords: ["Fullstack Developer", "React", "Next.js", "TypeScript", "Web Developer", "Yofi Nurkolifah"],
+  title: "Yofi Nurkolifah | Fullstack Web Developer",
+  description:
+    "Portfolio of Yofi Nurkolifah, a fullstack web developer in Indonesia working with TypeScript, React, Next.js, NestJS, and PostgreSQL.",
 };
 
 export default function RootLayout({
@@ -24,10 +26,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
-      >
+    <html lang="en" className={`${fraunces.variable} ${archivo.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-ink focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:text-paper"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

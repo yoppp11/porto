@@ -1,87 +1,41 @@
-"use client";
+import SectionHeading from "./SectionHeading";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-const skills = [
-  { name: "React", category: "Frontend", color: "from-cyan-400 to-blue-500" },
-  { name: "Next.js", category: "Frontend", color: "from-zinc-400 to-zinc-600" },
-  { name: "TypeScript", category: "Language", color: "from-blue-400 to-blue-600" },
-  { name: "Tailwind CSS", category: "Frontend", color: "from-teal-400 to-cyan-500" },
-  { name: "React Native", category: "Mobile", color: "from-cyan-400 to-blue-500" },
-  { name: "Shadcn/ui", category: "Frontend", color: "from-zinc-400 to-zinc-600" },
-  { name: "Express.js", category: "Backend", color: "from-green-400 to-emerald-500" },
-  { name: "NestJS", category: "Backend", color: "from-red-400 to-pink-500" },
-  { name: "GraphQL", category: "Backend", color: "from-pink-400 to-fuchsia-500" },
-  { name: "tRPC", category: "Backend", color: "from-blue-400 to-indigo-500" },
-  { name: "Socket.io", category: "Backend", color: "from-zinc-400 to-zinc-600" },
-  { name: "PostgreSQL", category: "Database", color: "from-blue-400 to-indigo-500" },
-  { name: "MongoDB", category: "Database", color: "from-green-400 to-emerald-500" },
-  { name: "Prisma", category: "ORM", color: "from-indigo-400 to-violet-500" },
-  { name: "Sequelize", category: "ORM", color: "from-blue-400 to-cyan-500" },
-  { name: "Firebase", category: "BaaS", color: "from-yellow-400 to-orange-500" },
-  { name: "BullMQ", category: "Backend", color: "from-green-400 to-emerald-500" },
-  { name: "Supabase", category: "BaaS", color: "from-emerald-400 to-green-500" },
-  { name: "Docker", category: "DevOps", color: "from-blue-400 to-blue-600" },
-  { name: "Jest", category: "Testing", color: "from-red-400 to-orange-500" },
-  { name: "Playwright", category: "Testing", color: "from-green-400 to-emerald-500" },
-  { name: "Supertest", category: "Testing", color: "from-violet-400 to-purple-500" },
-  { name: "K6", category: "QA", color: "from-blue-400 to-blue-600" },
-  { name: "Railway", category: "DevOps", color: "from-blue-400 to-blue-600" },
-  { name: "JMeter", category: "QA", color: "from-blue-400 to-blue-600" },
+const skillGroups = [
+  { label: "Language", items: ["TypeScript"] },
+  {
+    label: "Frontend & mobile",
+    items: ["React", "Next.js", "React Native", "Tailwind CSS", "shadcn/ui"],
+  },
+  {
+    label: "Backend & real-time",
+    items: ["Express.js", "NestJS", "GraphQL", "tRPC", "Socket.io", "BullMQ"],
+  },
+  {
+    label: "Data & storage",
+    items: ["PostgreSQL", "MongoDB", "Prisma", "Sequelize", "Supabase", "Firebase"],
+  },
+  { label: "Testing & QA", items: ["Jest", "Playwright", "Supertest", "K6", "JMeter"] },
+  { label: "DevOps", items: ["Docker", "Railway"] },
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="skills" className="py-32 px-6" ref={ref}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
-              Skills & Technologies
-            </span>
-          </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            A collection of technologies I&apos;ve mastered throughout my journey as a fullstack developer
-          </p>
-        </motion.div>
+    <section id="skills" className="on-ink border-b border-ink bg-ink text-paper">
+      <div className="mx-auto w-full max-w-[86rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <SectionHeading index="02" title="Skills" tone="ink" />
 
-        <motion.div
-          className="flex flex-wrap justify-center gap-3"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 20 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.1 * (index % 10),
-                ease: [0.25, 0.4, 0.25, 1] as [number, number, number, number],
-              }}
-              whileHover={{ scale: 1.05, y: -3 }}
-              className="group relative"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-r ${skill.color} rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300`} />
-              <div className="relative px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all duration-300 cursor-default">
-                <span className="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">
-                  {skill.name}
-                </span>
-              </div>
-            </motion.div>
+        <div className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div key={group.label} className="border-t border-paper/25 pt-4">
+              <h3 className="font-display text-base italic text-paper-muted">{group.label}</h3>
+              <ul className="mt-3 space-y-1 font-display text-xl leading-snug sm:text-2xl">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

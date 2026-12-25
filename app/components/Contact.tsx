@@ -1,161 +1,98 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import SectionHeading from "./SectionHeading";
+
+const EMAIL = "yopinur040903@gmail.com";
 
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    }
+
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopyState("idle"), 4000);
+  };
 
   return (
-    <section id="contact" className="py-32 px-6" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
-              Get In Touch
-            </span>
-          </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            I&apos;m currently open to new opportunities. Whether you have a project in mind or just want to connect, feel free to reach out!
-          </p>
-        </motion.div>
+    <section id="contact" className="border-b border-ink/20">
+      <div className="mx-auto w-full max-w-[86rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <SectionHeading index="05" title="Contact" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative"
-        >
-          {/* Gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/10 to-cyan-500/10 rounded-3xl blur-3xl" />
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+          <div className="min-w-0 lg:col-span-8">
+            <p className="max-w-[24ch] font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
+              Have a role or a project in mind? Email is the fastest way to reach me.
+            </p>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-8 inline-block max-w-full font-display text-xl underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors [overflow-wrap:anywhere] hover:text-accent sm:text-3xl md:text-4xl"
+            >
+              {EMAIL}
+            </a>
 
-          <div className="relative p-8 md:p-12 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-sm">
-            <div className="grid md:grid-cols-2 gap-12">
-              {/* Contact Info */}
-              <div>
-                <h3 className="text-2xl font-bold text-white mb-6">
-                  Let&apos;s work together
-                </h3>
-                <p className="text-zinc-400 mb-8 leading-relaxed">
-                  I&apos;m a fullstack developer passionate about building exceptional digital experiences. If you&apos;re looking for someone to help bring your ideas to life, I&apos;d love to hear from you.
-                </p>
-
-                <div className="space-y-4">
-                  <motion.a
-                    href="mailto:yofi@example.com"
-                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all group"
-                    whileHover={{ x: 5 }}
-                  >
-                    <div className="p-3 rounded-lg bg-gradient-to-r from-violet-500 to-fuchsia-500">
-                      <Mail size={20} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-zinc-500">Email</p>
-                      <p className="text-white font-medium group-hover:text-violet-400 transition-colors">
-                        yopinur040903@gmail.com
-                      </p>
-                    </div>
-                  </motion.a>
-
-                  <motion.div
-                    className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/10"
-                    whileHover={{ x: 5 }}
-                  >
-                    <div className="p-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500">
-                      <MapPin size={20} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-zinc-500">Location</p>
-                      <p className="text-white font-medium">Indonesia</p>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Social Links */}
-                <div className="flex gap-4 mt-8">
-                  <motion.a
-                    href="https://github.com/yoppp11?tab=overview&from=2025-11-01&to=2025-11-30"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-400 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Github size={24} />
-                  </motion.a>
-                  <motion.a
-                    href="https://www.linkedin.com/in/yofi-nurkolifah-807977270/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-400 hover:text-white hover:bg-white/[0.06] hover:border-white/20 transition-all"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Linkedin size={24} />
-                  </motion.a>
-                </div>
-              </div>
-
-              {/* Contact Form */}
-              <div>
-                <form className="space-y-5">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-zinc-400 mb-2">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-zinc-400 mb-2">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-zinc-400 mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={5}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/50 transition-all resize-none"
-                      placeholder="Your message..."
-                    />
-                  </div>
-                  <motion.button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-medium hover:from-violet-600 hover:to-fuchsia-600 transition-all"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <Send size={18} />
-                    Send Message
-                  </motion.button>
-                </form>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex min-h-11 items-center border border-ink px-5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper active:translate-y-px"
+              >
+                {copyState === "copied" ? "Copied" : "Copy email address"}
+              </button>
+              <p role="status" aria-live="polite" className="text-sm text-ink-soft">
+                {copyState === "copied"
+                  ? "Email address copied to clipboard."
+                  : copyState === "error"
+                    ? "Could not copy automatically. Select the address and copy it."
+                    : ""}
+              </p>
             </div>
           </div>
-        </motion.div>
+
+          <div className="min-w-0 lg:col-span-3 lg:col-start-10">
+            <p className="font-display text-base italic text-ink-soft">Elsewhere</p>
+            <ul className="mt-3 divide-y divide-ink/15 border-y border-ink/15 text-sm">
+              <li>
+                <a
+                  href="https://github.com/yoppp11"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center justify-between gap-4 transition-colors hover:text-accent"
+                >
+                  <span>GitHub</span>
+                  <span className="text-ink-soft">yoppp11</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/yofi-nurkolifah-807977270/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center justify-between gap-4 transition-colors hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <span className="text-ink-soft">Yofi Nurkolifah</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+            <p className="mt-6 font-display text-base italic text-ink-soft">Based in Indonesia.</p>
+          </div>
+        </div>
       </div>
     </section>
   );

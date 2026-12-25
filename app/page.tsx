@@ -1,5 +1,4 @@
 import About from "./components/About";
-import AnimatedBackground from "./components/AnimatedBackground";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
@@ -11,9 +10,8 @@ import Skills from "./components/Skills";
 export default function Home() {
   return (
     <>
-      <AnimatedBackground />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />
