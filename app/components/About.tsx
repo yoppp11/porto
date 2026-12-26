@@ -28,9 +28,9 @@ export default function About() {
               </p>
               <p>
                 I have worked in remote and on-site teams and as a freelancer. The projects on this
-                page show what that looks like in practice: a food delivery platform with four user
-                roles and real-time order updates, an online ordering site for a Minang food
-                business with a payment gateway, and a real-time collaboration app.
+                page show what that looks like in practice: an n8n workflow that generates short
+                videos from a form, a food delivery platform with four user roles and real-time
+                order updates, and a real-time collaboration app.
               </p>
             </div>
           </div>

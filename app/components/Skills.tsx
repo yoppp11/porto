@@ -15,7 +15,23 @@ const skillGroups = [
     items: ["PostgreSQL", "MongoDB", "Prisma", "Sequelize", "Supabase", "Firebase"],
   },
   { label: "Testing & QA", items: ["Jest", "Playwright", "Supertest", "K6", "JMeter"] },
-  { label: "DevOps", items: ["Docker", "Railway"] },
+  { label: "Automation", items: ["n8n"] },
+  {
+    label: "DevOps",
+    items: [
+      "Docker",
+      "Railway",
+      "AWS",
+      "Terraform",
+      "Ansible",
+      "Vagrant",
+      "Linux Server",
+      "Kubernetes",
+      "Jenkins",
+      "Grafana",
+      "Prometheus",
+    ],
+  },
 ];
 
 export default function Skills() {

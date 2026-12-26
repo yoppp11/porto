@@ -1,10 +1,42 @@
-import Image from "next/image";
+import { type StaticImageData } from "next/image";
 import CollabSpace from "../collab-space.png";
+import ContentCreationN8n from "../content-creation-n8n.png";
 import FoodDelivery from "../food-delivery.png";
-import RasoMinang from "../raso-minang.png";
+import Workflow1 from "../workflow-1.png";
+import Workflow2 from "../workflow-2.png";
+import ProjectImages from "./ProjectImages";
 import SectionHeading from "./SectionHeading";
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  technologies: string[];
+  image: StaticImageData;
+  gallery?: { src: StaticImageData; alt: string }[];
+  github: string;
+  live: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "Content Creation N8N",
+    description:
+      "An n8n automation workflow that turns a short form into a ready-to-download short video. DeepSeek directs the scenes, then image and video generation, voice-over, and subtitle timing run asynchronously while the page polls for the finished result.",
+    technologies: ["n8n", "Kling AI Video Generator"],
+    image: ContentCreationN8n,
+    gallery: [
+      {
+        src: Workflow1,
+        alt: "Main n8n workflow for scene direction, video generation, and voice-over",
+      },
+      {
+        src: Workflow2,
+        alt: "Status webhook workflow that returns the finished video",
+      },
+    ],
+    github: "https://github.com/yoppp11/content-creation-n8n",
+    live: "https://content-creation-n8n.vercel.app/",
+  },
   {
     title: "Food Delivery",
     description:
@@ -24,8 +56,6 @@ const projects = [
       "Docker",
     ],
     image: FoodDelivery,
-    width: 1910,
-    height: 923,
     github: "https://github.com/yoppp11/food-delivery-platform",
     live: "https://food-delivery-platform-virid.vercel.app/",
   },
@@ -35,21 +65,8 @@ const projects = [
       "A real-time collaboration app for editing documents together, with live chat and presence indicators. WebSocket connections keep every open client in sync.",
     technologies: ["Next.js", "Django", "PostgreSQL", "Docker", "Redis", "Daphne"],
     image: CollabSpace,
-    width: 1910,
-    height: 915,
     github: "https://github.com/yoppp11/collab-space-server",
     live: "https://collab-space-client.vercel.app/",
-  },
-  {
-    title: "Raso Minang",
-    description:
-      "An online ordering site for a Minang food business (UMKM), with Midtrans payment gateway integration.",
-    technologies: ["React", "Express", "PostgreSQL", "Sequelize", "Docker", "Socket.io", "Midtrans"],
-    image: RasoMinang,
-    width: 1910,
-    height: 915,
-    github: "https://github.com/yoppp11/raso-minang",
-    live: "https://raso-minang.vercel.app/",
   },
 ];
 
@@ -73,13 +90,12 @@ export default function Projects() {
                     imageFirst ? "" : "lg:order-2"
                   }`}
                 >
-                  <Image
-                    src={project.image}
-                    alt={`Screenshot of ${project.title}`}
-                    width={project.width}
-                    height={project.height}
+                  <ProjectImages
+                    images={[
+                      { src: project.image, alt: `Screenshot of ${project.title}` },
+                      ...(project.gallery ?? []),
+                    ]}
                     sizes="(min-width: 1024px) 58vw, (min-width: 640px) 90vw, 100vw"
-                    className="h-auto w-full"
                   />
                 </figure>
 
