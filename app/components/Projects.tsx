@@ -22,7 +22,7 @@ const projects: Project[] = [
     title: "Content Creation N8N",
     description:
       "An n8n automation workflow that turns a short form into a ready-to-download short video. DeepSeek directs the scenes, then image and video generation, voice-over, and subtitle timing run asynchronously while the page polls for the finished result.",
-    technologies: ["n8n", "Kling AI Video Generator"],
+    technologies: ["HTML", "CSS", "JavaScript", "n8n", "DeepSeek", "Kie.ai", "ElevenLabs", "CloudConvert"],
     image: ContentCreationN8n,
     gallery: [
       {
