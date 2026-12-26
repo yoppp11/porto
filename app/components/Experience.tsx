@@ -4,7 +4,7 @@ const experiences = [
   {
     role: "Fullstack Developer",
     type: "Full-time",
-    period: "3 months",
+    period: "10 months",
     location: "Argentina",
     workLocation: "Remote",
     description:
@@ -25,7 +25,7 @@ const experiences = [
   {
     role: "Fullstack Developer",
     type: "Full-time",
-    period: "1 year",
+    period: "1 year 5 months",
     location: "Indonesia",
     workLocation: "On-site",
     description:
