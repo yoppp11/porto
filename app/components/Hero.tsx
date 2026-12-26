@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ProfilePhoto from "../photo_6060116911434960249_y.jpg";
+import ProfilePhoto from "../WhatsApp Image 2026-09-16 at 19.06.49.jpeg";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/yoppp11" },
